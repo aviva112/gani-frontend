@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גַּנִּי — ממלאות מקום לגנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:    #F5EFE4;
+    --cream:   #FBF7F0;
+    --peach:   #F4A97F;
+    --coral:   #E8714A;
+    --warm:    #C45830;
+    --sage:    #7DA882;
+    --forest:  #3D6B47;
+    --ink:     #1C1C1C;
+    --muted:   #7A7067;
+    --border:  #E2D9CE;
+    --white:   #FFFFFF;
+    --shadow:  rgba(68, 40, 20, 0.10);
+    --radius:  18px;
+    --radius-sm: 10px;
+    --font-display: 'Heebo', sans-serif;
+    --font-body:    'Assistant', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--sand);
+    font-family: var(--font-body);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════ APP SHELL ═══════════════ */
+  .app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--cream);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 60px var(--shadow);
+  }
+
+  /* ═══════════════ SCREENS ═══════════════ */
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 100vh;
+    animation: fadeSlide 0.35s ease forwards;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(14px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ═══════════════ LANDING ═══════════════ */
+  #screen-landing {
+    background: linear-gradient(165deg, #F4EBD8 0%, #EDD5B3 50%, #E8C89A 100%);
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .landing-top {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 32px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .brand-mark {
+    width: 72px; height: 72px;
+    background: var(--coral);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(228, 113, 74, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-mark::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  }
+  .brand-mark svg { width:38px; height:38px; }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 42px;
+    letter-spacing: -1px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .brand-tagline {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .brand-promise {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--warm);
+    margin-top: 8px;
+  }
+  .brand-promise::before { content:'⚡'; font-size:12px; }
+
+  .landing-deco {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .deco-1 { width:180px; height:180px; top:-50px; left:-60px; }
+  .deco-2 { width:100px; height:100px; top:40px; right:-20px; }
+  .deco-3 { width:60px; height:60px; bottom:20px; left:30px; }
+
+  .landing-bottom {
+    padding: 24px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 24px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  }
+  .btn-manager {
+    background: var(--coral);
+    color: white;
+    box-shadow: 0 6px 20px rgba(228, 113, 74, 0.40);
+  }
+  .btn-manager:active { transform: scale(0.97); }
+
+  .btn-substitute {
+    background: white;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  .btn-substitute:active { transform: scale(0.97); }
+
+  .btn-icon { font-size: 20px; }
+
+  .landing-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  /* ═══════════════ FORM SCREEN ═══════════════ */
+  .form-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+
+  .screen-header {
+    padding: 52px 24px 24px;
+    position: relative;
+  }
+  .back-btn {
+    position: absolute;
+    top: 52px; left: 20px;
+    width: 38px; height: 38px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+  .back-btn:active { transform: scale(0.93); }
+
+  .screen-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--coral);
+    color: white;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .screen-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .screen-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  /* ═══════════════ FORM FIELDS ═══════════════ */
+  .form-body {
+    flex: 1;
+    padding: 0 24px 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  label .req { color: var(--coral); }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  select {
+    width: 100%;
+    padding: 14px 16px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    direction: rtl;
+  }
+  input:focus, select:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(228,113,74,0.12);
+  }
+  input::placeholder { color: #BEB8B0; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237A7067' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    padding-left: 40px;
+  }
+
+  /* OTP input */
+  .otp-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .otp-wrapper input[type="text"] {
+    flex: 1;
+    letter-spacing: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .otp-send-btn {
+    flex-shrink: 0;
+    padding: 14px 16px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .otp-send-btn:active { background: var(--coral); }
+  .otp-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Segment buttons (experience, ages) */
+  .segment-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 10px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .seg-btn.selected {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(228,113,74,0.30);
+  }
+
+  /* Toggle (available today) */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .toggle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toggle-label strong { font-size: 14px; font-weight: 600; }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+
+  .toggle {
+    position: relative;
+    width: 50px; height: 28px;
+    flex-shrink: 0;
+  }
+  .toggle input { opacity:0; width:0; height:0; }
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px; right: 3px;
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .toggle input:checked ~ .toggle-track { background: var(--sage); }
+  .toggle input:checked ~ .toggle-thumb { transform: translateX(-22px); }
+
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 0;
+  }
+  .section-divider::before, .section-divider::after {
+    content:'';
+    flex:1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Submit button */
+  .form-footer {
+    padding: 16px 24px 40px;
+    background: var(--cream);
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--coral);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(228, 113, 74, 0.35);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  }
+  .btn-submit:active { transform: scale(0.97); }
+  .btn-submit.loading { opacity: 0.7; pointer-events: none; }
+
+  /* ═══════════════ SUCCESS SCREEN ═══════════════ */
+  #screen-success {
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    text-align: center;
+    background: linear-gradient(165deg, #EAF3EB 0%, #D7ECD9 100%);
+  }
+  .success-icon {
+    width: 90px; height: 90px;
+    background: var(--forest);
+    border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    box-shadow: 0 10px 30px rgba(61, 107, 71, 0.30);
+    font-size: 42px;
+  }
+  .success-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+  .success-body {
+    font-size: 16px;
+    color: #4A6E51;
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto 32px;
+  }
+  .success-detail {
+    background: white;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    width: 100%;
+    max-width: 320px;
+    text-align: right;
+    box-shadow: 0 4px 16px rgba(61,107,71,0.10);
+    margin-bottom: 28px;
+  }
+  .success-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #EAF3EB;
+    font-size: 14px;
+  }
+  .success-detail-row:last-child { border-bottom: none; }
+  .success-detail-row .key { color: var(--muted); }
+  .success-detail-row .val { font-weight: 600; color: var(--ink); }
+  .btn-home {
+    width: 100%;
+    max-width: 320px;
+    padding: 16px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-home:active { transform: scale(0.97); }
+
+  /* ═══════════════ REQUEST SUCCESS ═══════════════ */
+  #screen-request-sent {
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    text-align: center;
+    background: linear-gradient(165deg, #FDF1EA 0%, #FAE0CE 100%);
+  }
+  .pulse-ring {
+    position: relative;
+    width: 100px; height: 100px;
+    margin: 0 auto 28px;
+  }
+  .pulse-ring::before, .pulse-ring::after {
+    content:'';
+    position:absolute; inset:0;
+    border-radius: 50%;
+    background: rgba(228, 113, 74, 0.15);
+    animation: pulse 2s ease-out infinite;
+  }
+  .pulse-ring::after { animation-delay: 0.7s; }
+  @keyframes pulse {
+    0% { transform: scale(0.8); opacity:0.8; }
+    100% { transform: scale(1.5); opacity:0; }
+  }
+  .pulse-core {
+    position: absolute;
+    inset: 12px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px;
+    box-shadow: 0 6px 20px rgba(228,113,74,0.35);
+  }
+  .request-sent-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--warm);
+    margin-bottom: 10px;
+  }
+  .request-sent-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 280px;
+    margin: 0 auto 28px;
+  }
+  .status-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 4px 20px rgba(228,113,74,0.12);
+    margin-bottom: 24px;
+    text-align: right;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .status-row:last-child { border-bottom: none; }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--sage);
+  }
+  .status-dot.pending {
+    background: var(--peach);
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity:1; }
+    50% { opacity:0.3; }
+  }
+  .status-row .st-text { flex:1; color: var(--ink); font-weight: 500; }
+  .status-row .st-val { color: var(--muted); font-size: 13px; }
+
+  /* ═══════════════ PROGRESS STEPS ═══════════════ */
+  .progress-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 24px 20px;
+    margin-top: -6px;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .step.done .step-circle {
+    background: var(--sage);
+    color: white;
+  }
+  .step.active .step-circle {
+    background: var(--coral);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(228,113,74,0.18);
+  }
+  .step-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+  }
+  .step.active .step-label { color: var(--coral); }
+  .step.done .step-label { color: var(--sage); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    margin-bottom: 16px;
+    transition: background 0.3s;
+  }
+  .step-line.filled { background: var(--sage); }
+
+  /* ═══════════════ VALIDATION ═══════════════ */
+  .field-error {
+    font-size: 12px;
+    color: #D94B3A;
+    display: none;
+  }
+  .field-group.has-error input,
+  .field-group.has-error select {
+    border-color: #D94B3A;
+  }
+  .field-group.has-error .field-error { display: block; }
+
+  /* ═══════════════ MODALS / ALERTS ═══════════════ */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--ink);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ═══════════════ RESPONSIVE ═══════════════ */
+  @media (min-width: 440px) {
+    .app {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      min-height: calc(100vh - 40px);
+      border-radius: 24px;
+    }
+    #screen-landing { border-radius: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="toast" id="toast"></div>
+
+  <!-- ════════════════════════════════════ SCREEN: LANDING -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-top">
+      <div class="landing-deco deco-1"></div>
+      <div class="landing-deco deco-2"></div>
+      <div class="landing-deco deco-3"></div>
+      <div class="brand-mark">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19" cy="12" r="7" fill="white"/>
+          <path d="M4 32c0-7.732 6.268-14 14-14h2c7.732 0 14 6.268 14 14" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">גַּנִּי</div>
+      <div class="brand-tagline">ממלאות מקום לגנים פרטיים</div>
+      <div class="brand-promise">ממלאת מקום תוך דקות</div>
+    </div>
+    <div class="landing-bottom">
+      <button class="btn-primary btn-manager" onclick="goTo('screen-manager')">
+        <span class="btn-icon">🏫</span>
+        אני מנהלת גן
+      </button>
+      <button class="btn-primary btn-substitute" onclick="goTo('screen-substitute')">
+        <span class="btn-icon">👩‍💼</span>
+        אני מחפשת עבודה
+      </button>
+      <div class="landing-note">אין רישום • אין סיסמה • חינם לממלאות מקום</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ SCREEN: SUBSTITUTE REGISTER -->
+  <div class="screen" id="screen-substitute">
+    <div class="form-screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('screen-landing')">›</button>
+        <div class="screen-badge">📋 רישום חינם</div>
+        <div class="screen-title">הצטרפי לרשת<br>ממלאות המקום</div>
+        <div class="screen-sub">פרטים בסיסיים בלבד • 2 דקות</div>
+      </div>
+
+      <div class="progress-steps">
+        <div class="step active" id="sub-step-1">
+          <div class="step-circle">1</div>
+          <div class="step-label">פרטים</div>
+        </div>
+        <div class="step-line" id="sub-line-1"></div>
+        <div class="step active" id="sub-step-2">
+          <div class="step-circle">2</div>
+          <div class="step-label">מיקום</div>
+        </div>
+        <div class="step-line" id="sub-line-2"></div>
+        <div class="step active" id="sub-step-3">
+          <div class="step-circle">3</div>
+          <div class="step-label">ניסיון</div>
+        </div>
+      </div>
+
+      <div class="form-body" id="sub-form">
+
+        <div class="section-divider">פרטי זיהוי</div>
+
+        <div class="field-group" id="fg-sub-name">
+          <label>שם פרטי <span class="req">*</span></label>
+          <input type="text" id="sub-name" placeholder="למשל: מיכל" autocomplete="given-name">
+          <div class="field-error">אנא הזיני שם פרטי</div>
+        </div>
+
+        <div class="field-group" id="fg-sub-phone">
+          <label>טלפון <span class="req">*</span></label>
+          <div class="otp-wrapper">
+            <input type="tel" id="sub-phone" placeholder="05X-XXXXXXX" maxlength="10" style="flex:1">
+            <button class="otp-send-btn" onclick="sendOTP()">שלחי קוד</button>
+          </div>
+          <div class="field-error">אנא הזיני מספר טלפון תקין</div>
+        </div>
+
+        <div class="field-group" id="fg-sub-otp" style="display:none;">
+          <label>קוד אימות 🔐</label>
+          <input type="text" id="sub-otp" placeholder="- - - - - -" maxlength="6">
+          <div class="otp-hint">הקוד נשלח ב-SMS למספרך</div>
+          <div class="field-error">קוד שגוי, נסי שנית</div>
+        </div>
+
+        <div class="section-divider">מיקום</div>
+
+        <div class="field-group" id="fg-sub-city">
+          <label>עיר <span class="req">*</span></label>
+          <select id="sub-city">
+            <option value="" disabled selected>בחרי עיר</option>
+            <option>תל אביב</option>
+            <option>רמת גן</option>
+            <option>גבעתיים</option>
+            <option>פתח תקווה</option>
+            <option>רמת השרון</option>
+            <option>הרצליה</option>
+            <option>כפר סבא</option>
+            <option>ראשון לציון</option>
+            <option>חולון</option>
+            <option>בת ים</option>
+            <option>חיפה</option>
+            <option>נתניה</option>
+            <option>ירושלים</option>
+            <option>ר"ג / בני ברק</option>
+            <option>אחר</option>
+          </select>
+          <div class="field-error">אנא בחרי עיר</div>
+        </div>
+
+        <div class="field-group" id="fg-sub-area">
+          <label>שכונה / אזור</label>
+          <input type="text" id="sub-area" placeholder="למשל: צפון, לב העיר...">
+        </div>
+
+        <div class="section-divider">ניסיון וזמינות</div>
+
+        <div class="field-group" id="fg-sub-exp">
+          <label>שנות ניסיון עם ילדים <span class="req">*</span></label>
+          <div class="segment-group" id="seg-exp">
+            <button class="seg-btn" data-val="0-1" onclick="selectSeg(this,'seg-exp')">פחות משנה</button>
+            <button class="seg-btn" data-val="1-3" onclick="selectSeg(this,'seg-exp')">1–3 שנים</button>
+            <button class="seg-btn" data-val="3+" onclick="selectSeg(this,'seg-exp')">3+ שנים</button>
+          </div>
+          <div class="field-error">אנא בחרי רמת ניסיון</div>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <strong>זמינה היום</strong>
+            <span>ממלאות מקום זמינות מקבלות פניות ראשונות</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="sub-available" checked>
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+        <button class="btn-submit" onclick="submitSubstitute()">
+          🎉 הצטרפי לרשת
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ SCREEN: MANAGER REQUEST -->
+  <div class="screen" id="screen-manager">
+    <div class="form-screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('screen-landing')">›</button>
+        <div class="screen-badge">🔍 בקשה חדשה</div>
+        <div class="screen-title">מצאי ממלאת<br>מקום עכשיו</div>
+        <div class="screen-sub">נחפש עבורך ונשלח התראות תוך שניות</div>
+      </div>
+
+      <div class="form-body" id="mgr-form">
+
+        <div class="section-divider">פרטי הגן</div>
+
+        <div class="field-group" id="fg-mgr-garden">
+          <label>שם הגן <span class="req">*</span></label>
+          <input type="text" id="mgr-garden" placeholder='למשל: גן "ניצנים"'>
+          <div class="field-error">אנא הזיני שם גן</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group" id="fg-mgr-contact">
+            <label>שם איש קשר <span class="req">*</span></label>
+            <input type="text" id="mgr-contact" placeholder="שמך">
+            <div class="field-error">שדה חובה</div>
+          </div>
+          <div class="field-group" id="fg-mgr-phone">
+            <label>טלפון <span class="req">*</span></label>
+            <input type="tel" id="mgr-phone" placeholder="05X-XXXXXXX" maxlength="10">
+            <div class="field-error">מספר לא תקין</div>
+          </div>
+        </div>
+
+        <div class="section-divider">מיקום</div>
+
+        <div class="field-row">
+          <div class="field-group" id="fg-mgr-city">
+            <label>עיר <span class="req">*</span></label>
+            <select id="mgr-city">
+              <option value="" disabled selected>בחרי</option>
+              <option>תל אביב</option>
+              <option>רמת גן</option>
+              <option>גבעתיים</option>
+              <option>פתח תקווה</option>
+              <option>רמת השרון</option>
+              <option>הרצליה</option>
+              <option>כפר סבא</option>
+              <option>ראשון לציון</option>
+              <option>חולון</option>
+              <option>בת ים</option>
+              <option>חיפה</option>
+              <option>נתניה</option>
+              <option>ירושלים</option>
+              <option>אחר</option>
+            </select>
+            <div class="field-error">חובה</div>
+          </div>
+          <div class="field-group" id="fg-mgr-area">
+            <label>שכונה</label>
+            <input type="text" id="mgr-area" placeholder="אופציונלי">
+          </div>
+        </div>
+
+        <div class="section-divider">פרטי המשמרת</div>
+
+        <div class="field-group" id="fg-mgr-date">
+          <label>תאריך <span class="req">*</span></label>
+          <input type="date" id="mgr-date">
+          <div class="field-error">אנא בחרי תאריך</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group" id="fg-mgr-start">
+            <label>שעת התחלה <span class="req">*</span></label>
+            <input type="time" id="mgr-start" value="07:30">
+            <div class="field-error">חובה</div>
+          </div>
+          <div class="field-group" id="fg-mgr-end">
+            <label>שעת סיום <span class="req">*</span></label>
+            <input type="time" id="mgr-end" value="14:00">
+            <div class="field-error">חובה</div>
+          </div>
+        </div>
+
+        <div class="field-group" id="fg-mgr-ages">
+          <label>גיל הילדים <span class="req">*</span></label>
+          <div class="segment-group" id="seg-ages">
+            <button class="seg-btn" data-val="0-1" onclick="selectSeg(this,'seg-ages')">0–1</button>
+            <button class="seg-btn" data-val="1-2" onclick="selectSeg(this,'seg-ages')">1–2</button>
+            <button class="seg-btn" data-val="2-3" onclick="selectSeg(this,'seg-ages')">2–3</button>
+          </div>
+          <div class="field-error">אנא בחרי גיל</div>
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+        <button class="btn-submit" onclick="submitRequest()">
+          🔍 שלחי בקשה
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ SCREEN: SUBSTITUTE SUCCESS -->
+  <div class="screen" id="screen-sub-success">
+    <div id="screen-success" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;background:linear-gradient(165deg,#EAF3EB 0%,#D7ECD9 100%);">
+      <div class="success-icon">✅</div>
+      <div class="success-title">נרשמת בהצלחה!</div>
+      <div class="success-body">
+        פרטייך נשמרו. נשלח אלייך הודעת WhatsApp כשתהיה בקשה מתאימה באזורך.
+      </div>
+      <div class="success-detail" id="sub-summary">
+        <div class="success-detail-row">
+          <span class="key">שם</span>
+          <span class="val" id="sum-name">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="key">עיר</span>
+          <span class="val" id="sum-city">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="key">ניסיון</span>
+          <span class="val" id="sum-exp">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="key">זמינה היום</span>
+          <span class="val" id="sum-avail">—</span>
+        </div>
+      </div>
+      <button class="btn-home" onclick="goTo('screen-landing')">חזרה לדף הראשי</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ SCREEN: REQUEST SENT -->
+  <div class="screen" id="screen-request-sent">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;background:linear-gradient(165deg,#FDF1EA 0%,#FAE0CE 100%);">
+      <div class="pulse-ring">
+        <div class="pulse-core">📣</div>
+      </div>
+      <div class="request-sent-title">הבקשה נשלחה!</div>
+      <div class="request-sent-sub">
+        שולחים התראות לממלאות מקום זמינות באזורך כרגע. נחזור אלייך בהקדם.
+      </div>
+      <div class="status-card">
+        <div class="status-row">
+          <div class="status-dot"></div>
+          <div class="st-text">הבקשה נוצרה</div>
+          <div class="st-val" id="req-id-display">—</div>
+        </div>
+        <div class="status-row">
+          <div class="status-dot pending"></div>
+          <div class="st-text">ממתינה לאישור</div>
+          <div class="st-val">בעיבוד...</div>
+        </div>
+        <div class="status-row">
+          <div class="status-dot" style="background:var(--border)"></div>
+          <div class="st-text">ממלאת מקום נמצאה</div>
+          <div class="st-val">בקרוב</div>
+        </div>
+      </div>
+      <button class="btn-home" style="background:var(--coral);box-shadow:0 8px 24px rgba(228,113,74,0.30);" onclick="goTo('screen-landing')">חזרה לדף הראשי</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+  // ══════════════════ STATE ══════════════════
+  const API_BASE = 'https://web-production-fd61e.up.railway.app/api';
+  const state = {
+    selectedExp: '',
+    selectedAges: '',
+    otpSent: false,
+    otpVerified: false,
+  };
+
+  // ══════════════════ NAVIGATION ══════════════════
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ══════════════════ SEGMENT BUTTONS ══════════════════
+  function selectSeg(btn, groupId) {
+    document.querySelectorAll('#' + groupId + ' .seg-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (groupId === 'seg-exp') state.selectedExp = btn.dataset.val;
+    if (groupId === 'seg-ages') state.selectedAges = btn.dataset.val;
+    // clear error if any
+    const group = btn.closest('.field-group');
+    if (group) group.classList.remove('has-error');
+  }
+
+  // ══════════════════ OTP ══════════════════
+  function sendOTP() {
+    const phone = document.getElementById('sub-phone').value.trim();
+    if (!isValidPhone(phone)) {
+      showError('fg-sub-phone', 'אנא הזיני מספר טלפון תקין');
+      return;
+    }
+    clearError('fg-sub-phone');
+    document.getElementById('fg-sub-otp').style.display = 'flex';
+    document.getElementById('fg-sub-otp').style.flexDirection = 'column';
+    state.otpSent = true;
+    showToast('📲 קוד אימות נשלח ל-' + phone);
+  }
+
+  // ══════════════════ VALIDATION HELPERS ══════════════════
+  function isValidPhone(p) { return /^0[5-9]\d{8}$/.test(p.replace(/[-\s]/g,'')); }
+  function isEmpty(v) { return !v || v.trim() === '' || v === ''; }
+
+  function showError(fieldGroupId, msg) {
+    const fg = document.getElementById(fieldGroupId);
+    if (!fg) return;
+    fg.classList.add('has-error');
+    const errEl = fg.querySelector('.field-error');
+    if (errEl && msg) errEl.textContent = msg;
+  }
+  function clearError(fieldGroupId) {
+    const fg = document.getElementById(fieldGroupId);
+    if (fg) fg.classList.remove('has-error');
+  }
+  function clearAllErrors(ids) { ids.forEach(clearError); }
+
+  // ══════════════════ TOAST ══════════════════
+  function showToast(msg, duration=2800) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  // ══════════════════ SUBMIT: SUBSTITUTE ══════════════════
+  async function submitSubstitute() {
+    const name  = document.getElementById('sub-name').value.trim();
+    const phone = document.getElementById('sub-phone').value.trim();
+    const city  = document.getElementById('sub-city').value;
+    const avail = document.getElementById('sub-available').checked;
+
+    let valid = true;
+    clearAllErrors(['fg-sub-name','fg-sub-phone','fg-sub-city','fg-sub-exp']);
+
+    if (isEmpty(name))  { showError('fg-sub-name', 'אנא הזיני שם פרטי'); valid=false; }
+    if (!isValidPhone(phone)) { showError('fg-sub-phone', 'אנא הזיני מספר טלפון תקין'); valid=false; }
+    if (!city) { showError('fg-sub-city', 'אנא בחרי עיר'); valid=false; }
+    if (!state.selectedExp) { showError('fg-sub-exp', 'אנא בחרי רמת ניסיון'); valid=false; }
+
+    if (!valid) { showToast('⚠️ יש שדות חסרים'); return; }
+
+    const btn = document.querySelector('#screen-substitute .btn-submit');
+    btn.classList.add('loading');
+    btn.textContent = '⏳ שומרת פרטים...';
+
+    try {
+      const area = document.getElementById('sub-area').value.trim();
+      const resp = await fetch(`${API_BASE}/workers/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name, phone, city, area,
+          experience: state.selectedExp,
+          isAvailableToday: avail
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'שגיאה');
+
+      document.getElementById('sum-name').textContent  = name;
+      document.getElementById('sum-city').textContent  = city;
+      document.getElementById('sum-exp').textContent   = formatExp(state.selectedExp);
+      document.getElementById('sum-avail').textContent = avail ? '✅ כן' : '❌ לא';
+      goTo('screen-sub-success');
+    } catch(err) {
+      showToast('❌ שגיאה: ' + err.message);
+    } finally {
+      btn.classList.remove('loading');
+      btn.textContent = '🎉 הצטרפי לרשת';
+    }
+  }
+
+  function formatExp(val) {
+    if (val === '0-1') return 'פחות משנה';
+    if (val === '1-3') return '1–3 שנים';
+    if (val === '3+')  return '3+ שנים';
+    return val;
+  }
+
+  // ══════════════════ SUBMIT: MANAGER REQUEST ══════════════════
+  async function submitRequest() {
+    const garden  = document.getElementById('mgr-garden').value.trim();
+    const contact = document.getElementById('mgr-contact').value.trim();
+    const phone   = document.getElementById('mgr-phone').value.trim();
+    const city    = document.getElementById('mgr-city').value;
+    const date    = document.getElementById('mgr-date').value;
+    const start   = document.getElementById('mgr-start').value;
+    const end     = document.getElementById('mgr-end').value;
+
+    let valid = true;
+    clearAllErrors(['fg-mgr-garden','fg-mgr-contact','fg-mgr-phone','fg-mgr-city','fg-mgr-date','fg-mgr-start','fg-mgr-end','fg-mgr-ages']);
+
+    if (isEmpty(garden))  { showError('fg-mgr-garden',  'אנא הזיני שם גן'); valid=false; }
+    if (isEmpty(contact)) { showError('fg-mgr-contact', 'שדה חובה'); valid=false; }
+    if (!isValidPhone(phone)) { showError('fg-mgr-phone', 'מספר לא תקין'); valid=false; }
+    if (!city)   { showError('fg-mgr-city',  'חובה'); valid=false; }
+    if (!date)   { showError('fg-mgr-date',  'אנא בחרי תאריך'); valid=false; }
+    if (!start)  { showError('fg-mgr-start', 'חובה'); valid=false; }
+    if (!end)    { showError('fg-mgr-end',   'חובה'); valid=false; }
+    if (!state.selectedAges) { showError('fg-mgr-ages', 'אנא בחרי גיל'); valid=false; }
+
+    if (!valid) { showToast('⚠️ יש שדות חסרים'); return; }
+
+    const btn = document.querySelector('#screen-manager .btn-submit');
+    btn.classList.add('loading');
+    btn.textContent = '⏳ שולחת בקשה...';
+
+    try {
+      const area = document.getElementById('mgr-area').value.trim();
+      const resp = await fetch(`${API_BASE}/requests`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          gardenName:  garden,
+          contactName: contact,
+          phone, city, area, date,
+          startTime:   start,
+          endTime:     end,
+          ageGroup:    state.selectedAges
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'שגיאה');
+
+      document.getElementById('req-id-display').textContent = data.requestId?.slice(0,8) + '...';
+      goTo('screen-request-sent');
+    } catch(err) {
+      showToast('❌ שגיאה: ' + err.message);
+    } finally {
+      btn.classList.remove('loading');
+      btn.textContent = '🔍 שלחי בקשה';
+    }
+  }
+
+  // ══════════════════ SET TODAY AS DEFAULT DATE ══════════════════
+  (function() {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    const el = document.getElementById('mgr-date');
+    if (el) { el.value = `${yyyy}-${mm}-${dd}`; el.min = `${yyyy}-${mm}-${dd}`; }
+  })();
+</script>
+</body>
+</html>
